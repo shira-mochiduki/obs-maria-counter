@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maria-Themed YouTube Subscriber Counter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <svg class="badge" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <!-- ハートの塗りと縁（反転済み） -->
+        <linearGradient id="heartGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9dd6ff"/>
+          <stop offset="100%" stop-color="#e6f5ff"/>
+        </linearGradient>
+        <linearGradient id="heartStrokeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#4db3ff"/>
+        </linearGradient>
+
+        <!-- 天使っぽい翼：白→水色の柔らかグラデ／内側ほど白、外へ青へ -->
+        <linearGradient id="wingFeatherGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="70%" stop-color="#eaf6ff"/>
+          <stop offset="100%" stop-color="#4db3ff"/>
+        </linearGradient>
+        <linearGradient id="wingFeatherGradSoft" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="60%" stop-color="#eef8ff"/>
+          <stop offset="100%" stop-color="#9dd6ff"/>
+        </linearGradient>
+
+        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="featherShadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#89c9ff" flood-opacity="0.35"/>
+        </filter>
+      </defs>
+
+      <!-- 左翼（やわらか羽根3枚構成） -->
+      <g transform="translate(48,76)" filter="url(#featherShadow)">
+        <path d="M96 34 C 30 -4, 0 34, 2 90 C 3 132, 28 152, 60 156 C 52 140, 60 118, 88 104 C 66 108, 66 80, 98 74 C 78 74, 82 52, 116 42"
+              fill="url(#wingFeatherGrad)" opacity="0.95"/>
+        <path d="M106 42 C 54 18, 22 42, 22 90 C 22 122, 40 140, 66 144 C 60 132, 66 116, 90 106 C 74 108, 74 90, 102 86 C 86 86, 90 66, 112 58"
+              fill="url(#wingFeatherGradSoft)" opacity="0.9"/>
+        <path d="M116 52 C 76 36, 48 52, 46 86 C 46 110, 60 124, 78 126 C 74 118, 78 108, 94 102 C 84 104, 84 92, 104 90 C 92 90, 94 74, 112 68"
+              fill="url(#wingFeatherGradSoft)" opacity="0.85"/>
+        <path d="M96 34 C 30 -4, 0 34, 2 90 C 3 132, 28 152, 60 156"
+              fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+      </g>
+
+      <!-- 右翼 -->
+      <g transform="translate(592,76) scale(-1,1)" filter="url(#featherShadow)">
+        <path d="M96 34 C 30 -4, 0 34, 2 90 C 3 132, 28 152, 60 156 C 52 140, 60 118, 88 104 C 66 108, 66 80, 98 74 C 78 74, 82 52, 116 42"
+              fill="url(#wingFeatherGrad)" opacity="0.95"/>
+        <path d="M106 42 C 54 18, 22 42, 22 90 C 22 122, 40 140, 66 144 C 60 132, 66 116, 90 106 C 74 108, 74 90, 102 86 C 86 86, 90 66, 112 58"
+              fill="url(#wingFeatherGradSoft)" opacity="0.9"/>
+        <path d="M116 52 C 76 36, 48 52, 46 86 C 46 110, 60 124, 78 126 C 74 118, 78 108, 94 102 C 84 104, 84 92, 104 90 C 92 90, 94 74, 112 68"
+              fill="url(#wingFeatherGradSoft)" opacity="0.85"/>
+        <path d="M96 34 C 30 -4, 0 34, 2 90 C 3 132, 28 152, 60 156"
+              fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+      </g>
+
+      <!-- ハート本体（縁と塗り反転） -->
+      <g transform="translate(160,20) scale(2.2)">
+        <path d="M120 30 C 120 10, 100 0, 86 0 C 68 0, 60 14, 60 28 C 60 14, 52 0, 34 0 C 20 0, 0 10, 0 30 C 0 70, 40 96, 60 120 C 80 96, 120 70, 120 30 Z"
+              fill="url(#heartGrad)" stroke="url(#heartStrokeGrad)" stroke-width="6" filter="url(#softGlow)"/>
+      </g>
+
+      <!-- 天使の輪（ゴールド） -->
+      <g transform="translate(410,4) rotate(15)">
+        <ellipse cx="30" cy="20" rx="48" ry="14" fill="none" stroke="#ffd700" stroke-width="6" filter="url(#softGlow)"/>
+      </g>
+    </svg>
+
+    <div class="count-wrap">
+      <div>
+        <div class="count" id="count">--</div>
+        <div class="label" id="label">チャンネル登録者数</div>
+      </div>
+    </div>
+
+    <!-- 状態表示 -->
+    <div id="debug" class="debug"></div>
+    <div id="badgeMsg" class="badgeMsg"></div>
+    <div id="centerMsg" class="centerMsg" style="display:none">
+      <div class="pill" id="centerMsgPill"></div>
+    </div>
+  </div>
+
+  <script src="counter.js"></script>
+</body>
+</html>
